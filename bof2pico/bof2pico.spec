@@ -2,16 +2,16 @@ x86:
 	# Load the BOF and make it into a PICO.
 	push $OBJECT
 	make object +optimize
-	
+
 	# Set _go() as the new entrypoint and merge in BOF APIs and hooks.
-	entry "_go"
-	
 	load "bin/bofapi.x86.o"
 		merge
-		
+
 	load "bin/loader.x86.o"
 		merge
-	
+
+	entry "_go"
+
 	# Hook BOF APIs.
 	attach "$BeaconDataExtract"    "_BeaconDataExtract"
 	attach "$BeaconDataLength"     "_BeaconDataLength"
@@ -33,7 +33,7 @@ x86:
 	# Grab arguments from the commandline.
 	push $BOF_ARGS
 	link "bargs"
-	
+
 	# Export the PICO.
 	export
 
@@ -41,16 +41,16 @@ x64:
 	# Load the BOF and make it into a PICO.
 	push $OBJECT
 	make object +optimize
-	
+
 	# Set _go() as the new entrypoint and merge in BOF APIs and hooks.
-	entry "_go"
-	
 	load "bin/bofapi.x64.o"
 		merge
-		
+
 	load "bin/loader.x64.o"
 		merge
-	
+
+	entry "_go"
+
 	# Hook BOF APIs.
 	attach "$BeaconDataExtract"    "BeaconDataExtract"
 	attach "$BeaconDataLength"     "BeaconDataLength"
@@ -68,10 +68,10 @@ x64:
 	attach "$BeaconFormatInt"      "BeaconFormatInt"
 	attach "$BeaconPrintf"         "BeaconPrintf"
 	attach "$BeaconOutput"         "BeaconOutput"
-	
+
 	# Grab arguments from the commandline.
 	push $BOF_ARGS
 	link "bargs"
-	
+
 	# Export the PICO.
 	export
